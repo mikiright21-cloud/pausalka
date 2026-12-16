@@ -72,6 +72,65 @@ details p{margin:.6rem 0 0;color:var(--muted);font-size:.95rem}
 footer{border-top:1px solid var(--line);padding:1.6rem 0;color:var(--muted);font-size:.88rem}
 </style>
 </head>
+  <section style="padding:40px 20px;">
+<div style="max-width:850px;margin:auto;background:var(--panel);padding:28px 22px;border-radius:24px;">
+<h2 style="text-align:center;">📊 Srovnání ročních plateb</h2>
+<p style="text-align:center;color:var(--muted);">Přehledné porovnání obou variant</p>
+
+<div style="margin-top:30px;">
+<p><b>Paušální daň</b> <span id="chart1value" style="float:right">– Kč</span></p>
+<div style="height:16px;background:var(--line);border-radius:20px;overflow:hidden;">
+<div id="chart1" style="height:100%;width:0;background:#24945b;border-radius:20px;transition:width .7s;"></div>
+</div>
+</div>
+
+<div style="margin-top:25px;">
+<p><b>Běžný režim</b> <span id="chart2value" style="float:right">– Kč</span></p>
+<div style="height:16px;background:var(--line);border-radius:20px;overflow:hidden;">
+<div id="chart2" style="height:100%;width:0;background:#4b91c9;border-radius:20px;transition:width .7s;"></div>
+</div>
+</div>
+
+<p id="chartMessage" style="text-align:center;color:var(--muted);margin-top:25px;">
+Nejprve proveďte výpočet.
+</p>
+</div>
+</section>
+
+<script>
+(function(){
+const a=document.getElementById('n1');
+const b=document.getElementById('n2');
+const c=document.getElementById('chart1');
+const d=document.getElementById('chart2');
+
+function update(){
+const x=parseInt(a.textContent.replace(/\D/g,''),10);
+const y=parseInt(b.textContent.replace(/\D/g,''),10);
+
+if(!x || !y) return;
+
+const max=Math.max(x,y);
+c.style.width=(x/max*100)+'%';
+d.style.width=(y/max*100)+'%';
+
+document.getElementById('chart1value').textContent=
+(x*12).toLocaleString('cs-CZ')+' Kč / rok';
+
+document.getElementById('chart2value').textContent=
+(y*12).toLocaleString('cs-CZ')+' Kč / rok';
+
+document.getElementById('chartMessage').textContent=
+x<y?'Paušální daň je výhodnější.':
+y<x?'Běžný režim je výhodnější.':
+Obě varianty mají stejnou výši plateb.';
+}
+
+new MutationObserver(update).observe(a,{childList:true});
+new MutationObserver(update).observe(b,{childList:true});
+update();
+})();
+</script>
 <body>
 <div class="wrap">
   <header class="top">
