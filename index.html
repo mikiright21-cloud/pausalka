@@ -578,5 +578,24 @@ footer{border-top:1px solid var(--line);padding:1.6rem 0;color:var(--muted);font
   });
 })();
 </script>
+<script>
+const menuButton = document.getElementById('menuButton');
+const siteMenu = document.getElementById('siteMenu');
+
+menuButton.addEventListener('click', () => {
+  siteMenu.classList.toggle('open');
+  menuButton.setAttribute(
+    'aria-expanded',
+    siteMenu.classList.contains('open')
+  );
+});
+
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.menu-wrap')) {
+    siteMenu.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+  }
+});
+</script>
 </body>
 </html>
