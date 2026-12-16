@@ -8,3 +8,15 @@
     <loc>https://mikiright21-cloud.github.io/pausalka/slovnicek.html</loc>
   </url>
 </urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <url>
+    <loc>https://mikiright21-cloud.github.io/pausalka/</loc>
+  </url>
+
+  <url>
+    <loc>https://mikiright21-cloud.github.io/pausalka/kalendar-danovych-terminu.html</loc>
+  </url>
+
+</urlset>
