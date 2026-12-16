@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://mikiright21-cloud.github.io/pausalka/sitemap.xml
