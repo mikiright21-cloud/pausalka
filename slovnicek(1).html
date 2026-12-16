@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jednoduchý slovníček pojmů pro OSVČ. Vysvětlení daní, paušálů, záloh a podnikání s praktickými příklady.">
+  <title>OSVČ pod lupou – slovníček podnikatele | Paušálka</title>
+  <style>
+    :root {
+      --green: #1f6b3a;
+      --green-dark: #174d2b;
+      --green-soft: #e8f2e7;
+      --cream: #f7f8f1;
+      --white: #fff;
+      --text: #26352b;
+      --muted: #647267;
+      --line: #e3e9df;
+      --shadow: 0 8px 26px rgba(31, 75, 43, .07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(940px, calc(100% - 32px)); margin: 0 auto; }
+    .top {
+      min-height: 76px; display: flex; align-items: center;
+      justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      padding: 14px 0;
+    }
+    .logo {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--green-dark); text-decoration: none;
+      font-size: 21px; font-weight: 800;
+    }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { color: var(--green-dark); text-decoration: none; font-weight: 700; font-size: 14px; }
+    nav a:hover { text-decoration: underline; }
+    .hero {
+      background: var(--green-soft); border-radius: 24px;
+      padding: clamp(26px, 6vw, 52px); margin: 20px 0 26px;
+    }
+    .eyebrow { color: var(--green); font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    h1 { color: var(--green-dark); font-size: clamp(34px, 7vw, 54px); line-height: 1.08; margin: 10px 0 12px; }
+    .hero p { max-width: 650px; color: #4c6151; margin: 0; font-size: 17px; }
+    .tools {
+      background: var(--white); border: 1px solid var(--line); border-radius: 18px;
+      padding: 20px; box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .search {
+      width: 100%; padding: 15px 16px; border: 1px solid #d5dfd3;
+      border-radius: 12px; font-size: 16px; outline: none; color: var(--text);
+      background: #fff;
+    }
+    .search:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(31,107,58,.1); }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .filter {
+      border: 1px solid #d8e4d7; background: #f7faf5; color: var(--green-dark);
+      border-radius: 999px; padding: 8px 13px; cursor: pointer; font-weight: 700; font-size: 13px;
+    }
+    .filter.active, .filter:hover { background: var(--green); color: #fff; border-color: var(--green); }
+    .count { color: var(--muted); font-size: 13px; margin: 13px 2px 0; }
+    .terms { display: grid; gap: 12px; margin-bottom: 28px; }
+    details {
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    summary {
+      cursor: pointer; list-style: none; padding: 18px 20px; font-weight: 800;
+      color: var(--green-dark); display: flex; justify-content: space-between; gap: 14px;
+      align-items: center;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--green); font-size: 22px; line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    .definition { padding: 0 20px 20px; color: #48584c; }
+    .definition p { margin: 0 0 10px; }
+    .example {
+      background: #f1f7ef; border-left: 3px solid var(--green);
+      padding: 11px 14px; border-radius: 8px; font-size: 14px;
+    }
+    .tag { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; font-weight: 800; }
+    .empty { display: none; padding: 24px; text-align: center; color: var(--muted); background: #fff; border-radius: 16px; }
+    .note {
+      background: #edf3e9; border-radius: 16px; padding: 18px 20px;
+      color: #526253; font-size: 13px; margin: 26px 0;
+    }
+    footer { border-top: 1px solid var(--line); padding: 22px 0 32px; color: var(--muted); font-size: 13px; }
+    footer a { color: var(--green); font-weight: 700; text-decoration: none; }
+    @media (max-width: 560px) {
+      .top { align-items: flex-start; }
+      nav { width: 100%; gap: 16px; }
+      .hero { border-radius: 18px; }
+      summary { padding: 16px; }
+      .definition { padding: 0 16px 17px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="5" y="3" width="22" height="26" rx="4" fill="#1f6b3a"/>
+        <rect x="9" y="7" width="14" height="6" rx="1.5" fill="#dcefd0"/>
+        <g fill="#dcefd0">
+          <circle cx="11" cy="18" r="1.7"/><circle cx="16" cy="18" r="1.7"/><circle cx="21" cy="18" r="1.7"/>
+          <circle cx="11" cy="24" r="1.7"/><circle cx="16" cy="24" r="1.7"/><circle cx="21" cy="24" r="1.7"/>
+        </g>
+      </svg>
+      Paušálka
+    </a>
+    <nav>
+      <a href="index.html">Kalkulačka</a>
+      <a href="index.html#jak">Jak to funguje</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Praktický průvodce pro podnikatele</div>
+    <h1>OSVČ pod lupou.</h1>
+    <p>Slovníček pojmů, se kterými se při podnikání setkáte. Jednoduše, srozumitelně a na příkladech.</p>
+  </section>
+
+  <section class="tools" aria-label="Vyhledávání ve slovníčku">
+    <input id="search" class="search" type="search" placeholder="Hledat pojem… například zálohy nebo paušál" aria-label="Hledat pojem">
+    <div class="filters">
+      <button class="filter active" data-category="all" type="button">Vše</button>
+      <button class="filter" data-category="Daně" type="button">Daně</button>
+      <button class="filter" data-category="Příjmy a výdaje" type="button">Příjmy a výdaje</button>
+      <button class="filter" data-category="Pojištění" type="button">Pojištění</button>
+      <button class="filter" data-category="Podnikání" type="button">Podnikání</button>
+    </div>
+    <div class="count" id="count" aria-live="polite">Zobrazeno 12 pojmů</div>
+  </section>
+
+  <main class="terms" id="terms">
+    <details data-category="Podnikání" data-search="osvc osoba samostatne vydelecne cinna podnikatel">
+      <summary>OSVČ – osoba samostatně výdělečně činná</summary>
+      <div class="definition"><div class="tag">Podnikání</div><p>Člověk, který podniká vlastním jménem a na vlastní odpovědnost. Typicky například živnostník nebo freelancer.</p><div class="example"><strong>Příklad:</strong> Grafik, který pracuje na vlastní živnost pro různé klienty, je OSVČ.</div></div>
+    </details>
+    <details data-category="Daně" data-search="pausalni dan pausalni rezim jedna mesicni platba">
+      <summary>Paušální daň</summary>
+      <div class="definition"><div class="tag">Daně</div><p>Zvláštní režim pro vybrané OSVČ, ve kterém se daň z příjmů a povinné pojistné platí společně jednou měsíční částkou. Platí podmínky pro vstup a setrvání v režimu.</p><div class="example"><strong>Příklad:</strong> OSVČ, která splňuje zákonné podmínky, může místo samostatných plateb využít jednu paušální měsíční platbu.</div></div>
+    </details>
+    <details data-category="Příjmy a výdaje" data-search="vydajovy pausal procenta prijmu naklady">
+      <summary>Výdajový paušál</summary>
+      <div class="definition"><div class="tag">Příjmy a výdaje</div><p>Způsob, jak při výpočtu základu daně uplatnit výdaje procentem z příjmů, místo prokazování každého skutečného výdaje. Procento závisí na druhu činnosti a platí zákonné limity.</p><div class="example"><strong>Příklad:</strong> Pokud se na činnost vztahuje 60% výdajový paušál, z příjmů 500 000 Kč se pro daňové účely uplatní výdaje 300 000 Kč.</div></div>
+    </details>
+    <details data-category="Daně" data-search="danovy zaklad zisk prijmy vydaje">
+      <summary>Daňový základ</summary>
+      <div class="definition"><div class="tag">Daně</div><p>Částka, ze které se po příslušných úpravách počítá daň z příjmů. U podnikání se obvykle vychází z příjmů snížených o daňově uznatelné výdaje.</p><div class="example"><strong>Příklad:</strong> Při příjmech 600 000 Kč a uplatněných výdajích 360 000 Kč je rozdíl 240 000 Kč před dalšími zákonnými úpravami.</div></div>
+    </details>
+    <details data-category="Pojištění" data-search="vymerovaci zaklad socialni zdravotni pojisteni">
+      <summary>Vyměřovací základ</summary>
+      <div class="definition"><div class="tag">Pojištění</div><p>Částka, ze které se stanovuje pojistné na sociální nebo zdravotní pojištění. Pravidla výpočtu se pro oba druhy pojištění liší.</p><div class="example"><strong>Příklad:</strong> Vyměřovací základ není automaticky stejný jako celý zisk OSVČ; určuje se podle pravidel pro konkrétní pojištění.</div></div>
+    </details>
+    <details data-category="Pojištění" data-search="zalohy socialni pojisteni cssz mesicne">
+      <summary>Zálohy na sociální pojištění</summary>
+      <div class="definition"><div class="tag">Pojištění</div><p>Pravidelné měsíční platby OSVČ na důchodové pojištění, případně na dobrovolné nemocenské pojištění zvlášť. Výše záloh závisí mimo jiné na činnosti a předchozím přehledu.</p><div class="example"><strong>Příklad:</strong> Po podání přehledu může OSVČ zjistit novou výši záloh, kterou bude platit v dalším období.</div></div>
+    </details>
+    <details data-category="Pojištění" data-search="zalohy zdravotni pojisteni zdravotni pojistovna">
+      <summary>Zálohy na zdravotní pojištění</summary>
+      <div class="definition"><div class="tag">Pojištění</div><p>Měsíční platby OSVČ zdravotní pojišťovně. U hlavní činnosti se zpravidla uplatňuje minimální záloha, pokud zákon nestanoví výjimku.</p><div class="example"><strong>Příklad:</strong> OSVČ posílá každý měsíc zálohu své zdravotní pojišťovně a po skončení roku provede vyúčtování v přehledu.</div></div>
+    </details>
+    <details data-category="Podnikání" data-search="hlavni vedlejsi cinnost zamestnani studium duchod">
+      <summary>Hlavní a vedlejší činnost</summary>
+      <div class="definition"><div class="tag">Podnikání</div><p>Rozlišení samostatné výdělečné činnosti podle toho, zda je pro člověka hlavní činností, nebo zda má také jiný zákonem uznaný důvod, například zaměstnání, studium či důchod. Rozdíl ovlivňuje zejména pravidla záloh a pojistného.</p><div class="example"><strong>Příklad:</strong> Člověk, který podniká při zaměstnání a splňuje podmínky vedlejší činnosti, může mít jiné povinnosti než OSVČ s hlavní činností.</div></div>
+    </details>
+    <details data-category="Daně" data-search="danove priznani prijmy financni sprava">
+      <summary>Daňové přiznání</summary>
+      <div class="definition"><div class="tag">Daně</div><p>Formulář, ve kterém poplatník uvádí rozhodné příjmy a další údaje pro výpočet daně z příjmů. Ne každá OSVČ ho musí podávat; záleží na režimu a konkrétní situaci.</p><div class="example"><strong>Příklad:</strong> OSVČ v běžném režimu obvykle podává daňové přiznání, pokud jí vznikla zákonná povinnost.</div></div>
+    </details>
+    <details data-category="Pojištění" data-search="prehled osvc cssz zdravotni pojistovna">
+      <summary>Přehled OSVČ</summary>
+      <div class="definition"><div class="tag">Pojištění</div><p>Roční formulář pro správu sociálního zabezpečení a zdravotní pojišťovnu, ve kterém OSVČ uvádí údaje o své činnosti a výsledku hospodaření. Podle něj se vypočítá pojistné a případné nové zálohy.</p><div class="example"><strong>Příklad:</strong> Po skončení roku OSVČ odevzdá přehled zdravotní pojišťovně a příslušné správě sociálního zabezpečení.</div></div>
+    </details>
+    <details data-category="Daně" data-search="sleva na poplatnika dan z prijmu sleva">
+      <summary>Sleva na poplatníka</summary>
+      <div class="definition"><div class="tag">Daně</div><p>Základní sleva na dani z příjmů fyzických osob, kterou lze za splnění podmínek uplatnit při výpočtu daně. Snižuje vypočtenou daň, nikoli přímo příjmy.</p><div class="example"><strong>Příklad:</strong> Nejprve se vypočítá daň a následně se od ní odečte příslušná sleva.</div></div>
+    </details>
+    <details data-category="Daně" data-search="dph dan z pridane hodnoty platce registrace">
+      <summary>DPH – daň z přidané hodnoty</summary>
+      <div class="definition"><div class="tag">Daně</div><p>Daň, která se uplatňuje u zdanitelných dodání zboží a služeb. Podnikatel se může stát plátcem povinně po splnění zákonných podmínek nebo se registrovat dobrovolně, pokud to pravidla umožňují.</p><div class="example"><strong>Příklad:</strong> Plátce DPH obvykle uvádí DPH na daňových dokladech a podává příslušná daňová přiznání a kontrolní hlášení.</div></div>
+    </details>
+  </main>
+  <div class="empty" id="empty">Tomuto hledání neodpovídá žádný pojem. Zkuste jiné slovo.</div>
+
+  <div class="note">Tento slovníček slouží k základní orientaci. Daňová a pojistná pravidla se mohou měnit a konkrétní povinnosti závisí na vaší situaci. Před důležitým rozhodnutím si ověřte aktuální informace u příslušných institucí nebo daňového poradce.</div>
+
+  <footer>
+    <a href="index.html">← Zpět na kalkulačku</a>
+    <p>© Paušálka · Praktické informace pro OSVČ</p>
+  </footer>
+</div>
+<script>
+  const search = document.getElementById('search');
+  const cards = [...document.querySelectorAll('#terms details')];
+  const filters = [...document.querySelectorAll('.filter')];
+  const count = document.getElementById('count');
+  const empty = document.getElementById('empty');
+  let category = 'all';
+
+  function update() {
+    const query = search.value.trim().toLocaleLowerCase('cs');
+    let visible = 0;
+    cards.forEach(card => {
+      const matchesText = (card.innerText + ' ' + card.dataset.search).toLocaleLowerCase('cs').includes(query);
+      const matchesCategory = category === 'all' || card.dataset.category === category;
+      const show = matchesText && matchesCategory;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    count.textContent = `Zobrazeno ${visible} z ${cards.length} pojmů`;
+    empty.style.display = visible ? 'none' : 'block';
+  }
+  search.addEventListener('input', update);
+  filters.forEach(button => button.addEventListener('click', () => {
+    category = button.dataset.category;
+    filters.forEach(item => item.classList.toggle('active', item === button));
+    update();
+  }));
+  update();
+</script>
+</body>
+</html>
