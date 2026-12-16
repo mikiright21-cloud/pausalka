@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paušálka – kalkulačka paušální daně 2027 pro OSVČ</title>
+<meta name="claude:search" content="Paušálka: česká kalkulačka pro OSVČ, která porovná paušální daň a běžný režim pro rok 2027. Člověk zadá roční příjmy a výdajový paušál a uvidí měsíční platby obou variant a rozdíl za rok. Zelený, přátelský vzhled; pod kalkulačkou časté otázky. Orientační výpočet.">
+<meta name="description" content="Kalkulačka pro OSVČ: porovnejte paušální daň a běžný režim pro rok 2027. Orientační výpočet měsíčních plateb a rozdílu za rok.">
+<!-- MÍSTO PRO STATISTIKU: sem později přijde skript analytiky (až bude hotová stránka Zásady ochrany osobních údajů a cookie lišta) -->
+
+
+
+<style>
+:root{
+  --bg:#fbf6e6; --panel:#dcefd0; --card:#ffffff; --text:#14301e; --muted:#4f6657; --green:#1f6b3a; --green-d:#174f2b; --on-green:#ffffff; --line:#d9e2cf; --badge:#2f8a4d; --pill:#cfe6c0;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c14;--panel:#183423;--card:#1c2b21;--text:#eaf3ea;--muted:#a9bfae;--green:#5fbf80;--green-d:#7bd197;--on-green:#0b1f12;--line:#2b4435;--badge:#3fa261;--pill:#25422f}}
+:root[data-theme="dark"]{--bg:#0f1c14;--panel:#183423;--card:#1c2b21;--text:#eaf3ea;--muted:#a9bfae;--green:#5fbf80;--green-d:#7bd197;--on-green:#0b1f12;--line:#2b4435;--badge:#3fa261;--pill:#25422f}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.02rem/1.55 var(--font)}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1.1rem}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+.logo{display:flex;gap:.55rem;align-items:center;font-weight:800;font-size:1.1rem;text-decoration:none;color:var(--text)}
+nav a{margin-left:1.2rem;text-decoration:none;color:var(--text);font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--green)}
+.hero{display:grid;gap:1.6rem;padding:1.2rem 0 2rem;align-items:center}
+@media(min-width:56rem){.hero{grid-template-columns:1.15fr .85fr;gap:2.5rem;padding:2rem 0 2.5rem}}
+h1{font-size:clamp(2.2rem,6.5vw,3.7rem);line-height:1.05;font-weight:800;margin:0 0 1rem;letter-spacing:-.02em}
+h1 span{color:var(--green)}
+.sub{font-size:1.12rem;color:var(--muted);max-width:30rem;margin:0}
+.illu{display:none;margin-top:1.5rem;width:11rem}
+@media(min-width:56rem){.illu{display:block}}
+.card{background:var(--card);border-radius:1.4rem;padding:1.3rem;box-shadow:0 8px 30px rgba(20,48,30,.1)}
+@media(min-width:40rem){.card{padding:1.7rem}}
+label{display:block;font-weight:700;margin:0 0 .4rem}
+.field+.field{margin-top:1rem}
+input[type=text],select{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:.8rem;padding:.8rem .9rem}
+.chk{display:flex;gap:.6rem;align-items:flex-start;margin-top:1rem;font-size:.92rem;color:var(--muted)}
+.chk input{margin-top:.25rem;width:1.1rem;height:1.1rem;accent-color:var(--green)}
+.btn{width:100%;margin-top:1.2rem;background:var(--green);color:var(--on-green);border:0;border-radius:.9rem;padding:.95rem;font:800 1.08rem var(--font);cursor:pointer}
+.btn:hover{background:var(--green-d)}
+.err{color:#b3261e;font-weight:600;margin:.7rem 0 0;min-height:1.2em}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .err{color:#ff9d93}}
+.main{display:grid;gap:1.6rem;padding-bottom:2.5rem}
+@media(min-width:56rem){.main{grid-template-columns:1.2fr .8fr}}
+.panel{background:var(--panel);border-radius:1.6rem;padding:1.4rem}
+.panel h2,.faq h2{margin:0 0 1.2rem;font-size:1.5rem;font-weight:800;text-align:center}
+.faq h2{text-align:left}
+.opts{display:grid;gap:1rem;position:relative}
+@media(min-width:40rem){.opts{grid-template-columns:1fr 1fr}}
+.opt{background:var(--card);border-radius:1.1rem;padding:1.4rem 1rem 1rem;position:relative;border:2px solid transparent}
+.opt.win{border-color:var(--badge)}
+.opt h3{margin:0;font-size:1.05rem;font-weight:800}
+.opt .num{font-size:clamp(1.7rem,4.5vw,2.2rem);font-weight:800;margin:.3rem 0 0;line-height:1.1}
+.opt .num small{font-size:.95rem;font-weight:600;color:var(--muted)}
+.opt .det{margin:.6rem 0 0;font-size:.85rem;color:var(--muted)}
+.badge{position:absolute;top:-.7rem;left:1rem;background:var(--badge);color:#fff;font-size:.78rem;font-weight:800;padding:.2rem .7rem;border-radius:999px}
+.diff{display:block;margin:1.1rem auto 0;width:max-content;max-width:100%;background:var(--pill);padding:.45rem 1.2rem;border-radius:999px;font-weight:800;text-align:center}
+.note{font-size:.86rem;color:var(--muted);margin:.9rem 0 0;text-align:center}
+.faq{background:var(--card);border-radius:1.6rem;padding:1.4rem}
+details{border:1.5px solid var(--line);border-radius:.8rem;padding:.8rem 1rem;margin-bottom:.6rem}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6rem 0 0;color:var(--muted);font-size:.95rem}
+.how{padding:0 0 2.5rem;max-width:46rem}
+.how h2{font-size:1.5rem;margin:0 0 .6rem}
+.how p{color:var(--muted);margin:.5rem 0}
+footer{border-top:1px solid var(--line);padding:1.6rem 0;color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="4" fill="#1f6b3a"/><rect x="9" y="7" width="14" height="6" rx="1.5" fill="#dcefd0"/><g fill="#dcefd0"><circle cx="11" cy="18" r="1.7"/><circle cx="16" cy="18" r="1.7"/><circle cx="21" cy="18" r="1.7"/><circle cx="11" cy="24" r="1.7"/><circle cx="16" cy="24" r="1.7"/><circle cx="21" cy="24" r="1.7"/></g></svg>Paušálka</a>
+    <nav><a href="#jak">Jak to funguje</a><a href="#faq">FAQ</a></nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Mějte jasno<br>v odvodech<br><span>pro rok 2027.</span></h1>
+      <p class="sub">Porovnejte paušální daň a běžný režim jednoduše a přehledně.</p>
+      <svg class="illu" viewBox="0 0 160 150" aria-hidden="true"><rect x="22" y="10" width="86" height="116" rx="14" fill="#1f6b3a"/><rect x="34" y="22" width="62" height="26" rx="6" fill="#dcefd0"/><g fill="#dcefd0"><rect x="34" y="58" width="16" height="14" rx="4"/><rect x="57" y="58" width="16" height="14" rx="4"/><rect x="80" y="58" width="16" height="14" rx="4"/><rect x="34" y="80" width="16" height="14" rx="4"/><rect x="57" y="80" width="16" height="14" rx="4"/><rect x="80" y="80" width="16" height="14" rx="4"/><rect x="34" y="102" width="16" height="14" rx="4"/><rect x="57" y="102" width="16" height="14" rx="4"/></g><circle cx="118" cy="38" r="22" fill="#2f8a4d"/><path d="M107 38l8 8 14-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <form class="card" id="f" novalidate>
+      <div class="field"><label for="inc">Vaše roční příjmy</label><input id="inc" type="text" inputmode="numeric" autocomplete="off" placeholder="Např. 850 000 Kč"></div>
+      <div class="field"><label for="pct">Výdajový paušál</label>
+        <select id="pct"><option value="60" selected>60 % (většina živností)</option><option value="80">80 % (řemesla, zemědělství)</option><option value="40">40 % (svobodná povolání, autorské příjmy)</option><option value="30">30 % (pronájem majetku)</option></select></div>
+      <label class="chk"><input type="checkbox" id="eet"> Nechci evidovat tržby (EET OFF), počítat s příplatkem v 1. pásmu</label>
+      <button class="btn" type="submit">Spočítat</button>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+  </section>
+
+  <div class="main">
+    <section class="panel" aria-live="polite">
+      <h2>Co se vám vyplatí?</h2>
+      <div class="opts">
+        <div class="opt" id="o1"><span class="badge" hidden>Výhodnější varianta</span><h3>Paušální daň</h3><p class="num"><span id="n1">–</span> <small>Kč / měsíc</small></p><p class="det" id="d1">Zadejte příjmy a klikněte na Spočítat.</p></div>
+        <div class="opt" id="o2"><span class="badge" hidden>Výhodnější varianta</span><h3>Běžný režim</h3><p class="num"><span id="n2">–</span> <small>Kč / měsíc</small></p><p class="det" id="d2">Daň, sociální a zdravotní pojištění v průměru na měsíc.</p></div>
+      </div>
+      <span class="diff" id="diff">Rozdíl za rok: –</span>
+      <p class="note">Orientační výpočet. Přesné podmínky závisí na vaší situaci.</p>
+      <!-- MÍSTO PRO PARTNERSKÝ ODKAZ: např. fakturační program nebo účetní. Označit jako Partnerský odkaz. -->
+      <div id="partner-slot" hidden></div>
+    </section>
+
+    <section class="faq" id="faq">
+      <h2>Časté otázky</h2>
+      <details><summary>Co je paušální daň?</summary><p>Jedna měsíční platba, která nahrazuje daň z příjmů a zálohy na sociální a zdravotní pojištění. V roce 2027 jsou tři pásma: 9 661 Kč, 16 745 Kč a 27 139 Kč měsíčně.</p></details>
+      <details><summary>Kdo může vstoupit do paušálního režimu?</summary><p>OSVČ, které nejsou plátci DPH a mají příjmy ze samostatné činnosti do 2 milionů Kč. Pásmo se určuje podle příjmů a druhu činnosti. Oznámení pro rok 2027 je potřeba podat do 11. ledna 2027.</p></details>
+      <details><summary>Co je EET OFF?</summary><p>Možnost pro OSVČ v prvním pásmu vyhnout se evidenci tržeb za příplatek 1 400 Kč měsíčně, tedy 11 061 Kč. Platí jen pro příjmy do 1 milionu Kč.</p></details>
+      <details><summary>Co všechno kalkulačka počítá?</summary><p>Daň 15 % z rozdílu příjmů a paušálních výdajů, slevu na poplatníka 30 840 Kč a sociální a zdravotní pojištění včetně minimálních záloh pro rok 2027. Nepočítá vedlejší činnost, začínající OSVČ, slevy na děti, skutečné výdaje ani plátce DPH.</p></details>
+      <details><summary>Kdy se paušální daň vyplatí?</summary><p>Zpravidla při vyšších příjmech a nízkých výdajích, například u profesí s 40% paušálem. U řemesel s 80% paušálem bývá výhodnější běžný režim. Přesný rozdíl pro vaše číslo ukáže kalkulačka výše.</p></details>
+      <details><summary>Musím podávat daňové přiznání, když platím paušální daň?</summary><p>Při splnění podmínek paušálního režimu zpravidla ne. V běžném režimu musíte od ledna 2027 podat přiznání, pokud vaše zdanitelné příjmy přesáhnou 100 000 Kč za rok (dříve 50 000 Kč).</p></details>
+      <details><summary>Podle čeho se určuje pásmo paušální daně?</summary><p>Podle příjmů ze samostatné činnosti za předchozí rok a podle druhu činnosti. Co se stane, když limit pásma překročíte během roku, ověřte u Finanční správy.</p></details>
+      <details><summary>Platí kalkulačka i pro vedlejší činnost?</summary><p>Ne. Počítá s hlavní činností a jejími minimálními zálohami. Vedlejší činnost má jiná pravidla a nižší minimální zálohy.</p></details>
+    </section>
+  </div>
+
+  <section class="how" id="jak">
+    <h2>Jak to funguje</h2>
+    <p>Z vašich příjmů odečteme výdajový paušál a získáme zisk. Z něj spočítáme daň, sociální a zdravotní pojištění v běžném režimu a porovnáme je s paušální daní v pásmu, do kterého podle příjmů patříte.</p>
+    <p>Používáme minimální měsíční zálohy pro rok 2027: 5 281 Kč sociální a 3 488 Kč zdravotní pojištění. Výsledek je orientační, nejde o daňové poradenství. Před rozhodnutím ověřte údaje na webu Finanční správy nebo s účetním.</p>
+  </section>
+</div>
+<!-- MÍSTO PRO REKLAMU: sem později reklamní blok -->
+<div class="wrap"><div id="ad-slot" hidden></div></div>
+<footer><div class="wrap">Paušálka · Informační nástroj, nejde o daňové poradenství · Údaje pro rok 2027 (stav prosinec 2026)<!-- MÍSTO PRO ODKAZY: Zásady ochrany osobních údajů, Kontakt, Partnerské odkazy --></div></footer>
+
+<script>
+(function(){
+  var PAUS={1:9661,2:16745,3:27139}, MINSOC=5281, MINZDR=3488, SLEVA=30840, EETEXTRA=1400;
+  var f=document.getElementById('f'), err=document.getElementById('err');
+  var fmt=new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:0});
+  function $(id){return document.getElementById(id)}
+  function k(n){return fmt.format(Math.round(n)).replace(/\s/g,'\u00a0')}
+  function band(inc,pct){ if(inc<=1e6) return 1; if(inc<=1.5e6) return 2; return (pct===60||pct===80)?2:3; }
+  function regular(inc,pct){
+    var z=inc*(1-pct/100);
+    var tax=Math.max(0,z*0.15-SLEVA);
+    var soc=Math.max(0.292*0.55*z,12*MINSOC);
+    var zdr=Math.max(0.135*0.5*z,12*MINZDR);
+    return {tax:tax,soc:soc,zdr:zdr,total:tax+soc+zdr};
+  }
+  function run(e){
+    if(e) e.preventDefault();
+    var inc=parseInt(($('inc').value||'').replace(/\D/g,''),10), pct=parseInt($('pct').value,10);
+    if(!inc){err.textContent='Zadejte roční příjmy v korunách, například 850 000.';return}
+    if(inc>2000000){err.textContent='Paušální režim je možný jen do příjmů 2 000 000 Kč ročně. Pro vyšší příjmy tato kalkulačka nesrovnává.';return}
+    err.textContent='';
+    var b=band(inc,pct), p=PAUS[b], eet=$('eet').checked&&b===1;
+    if(eet) p+=EETEXTRA;
+    var r=regular(inc,pct), m=r.total/12;
+    $('n1').textContent=k(p); $('n2').textContent=k(m);
+    $('d1').textContent=b+'. pásmo'+(eet?' s příplatkem EET OFF':'')+': daň, sociální i zdravotní pojištění v jedné platbě.';
+    $('d2').textContent='Za rok: daň '+k(r.tax)+' Kč, sociální '+k(r.soc)+' Kč, zdravotní '+k(r.zdr)+' Kč.';
+    var win=p<m?1:2, d=Math.abs(m-p)*12;
+    ['o1','o2'].forEach(function(id,i){var el=$(id);var on=(i+1===win)&&d>=12;el.classList.toggle('win',on);el.querySelector('.badge').hidden=!on});
+    $('diff').textContent=d<12?'Rozdíl za rok je zanedbatelný':'Rozdíl za rok: '+k(d)+' Kč';
+  }
+  f.addEventListener('submit',run);
+})();
+</script>
+</body>
+</html>
