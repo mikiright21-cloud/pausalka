@@ -259,6 +259,266 @@ footer{border-top:1px solid var(--line);padding:1.6rem 0;color:var(--muted);font
   });
 })();
 </script>
+<section id="tools-menu" class="tools-section">
+  <div class="tools-inner">
+    <span class="tools-tag">PAUŠÁLKA 2027</span>
+    <h2>Vyberte si kalkulačku</h2>
+    <p class="tools-intro">Praktické nástroje pro vaše podnikání.</p>
 
+    <div class="tools-grid">
+      <button class="tool-card" data-tool="main">
+        <span class="tool-icon">🧮</span>
+        <strong>Paušální daň</strong>
+        <small>Výpočet měsíčních odvodů</small>
+        <span class="tool-link">Otevřít →</span>
+      </button>
+
+      <button class="tool-card" data-tool="regular">
+        <span class="tool-icon">💼</span>
+        <strong>Běžný režim OSVČ</strong>
+        <small>Daň a povinné odvody</small>
+        <span class="tool-link">Otevřít →</span>
+      </button>
+
+      <button class="tool-card" data-tool="expenses">
+        <span class="tool-icon">📊</span>
+        <strong>Výdajový paušál</strong>
+        <small>Výpočet výdajů a zisku</small>
+        <span class="tool-link">Otevřít →</span>
+      </button>
+
+      <button class="tool-card" data-tool="compare">
+        <span class="tool-icon">⚖️</span>
+        <strong>Porovnání režimů</strong>
+        <small>Kolik můžete ušetřit?</small>
+        <span class="tool-link">Otevřít →</span>
+      </button>
+    </div>
+
+    <div class="tool-panel" id="tool-main">
+      <h3>Paušální daň</h3>
+      <p>Přejděte k hlavní kalkulačce a zadejte své příjmy.</p>
+      <button class="tool-action" onclick="document.getElementById('f').scrollIntoView({behavior:'smooth'})">Otevřít hlavní kalkulačku →</button>
+    </div>
+
+    <div class="tool-panel" id="tool-regular">
+      <h3>Běžný režim OSVČ</h3>
+      <p>Orientační výpočet ročních plateb.</p>
+      <label for="tr-inc">Roční příjmy (Kč)</label>
+      <input id="tr-inc" type="number" placeholder="850000">
+      <label for="tr-pct">Výdajový paušál</label>
+      <select id="tr-pct">
+        <option value="60">60 %</option>
+        <option value="80">80 %</option>
+        <option value="40">40 %</option>
+        <option value="30">30 %</option>
+      </select>
+      <button class="tool-action" id="tr-calc">Spočítat</button>
+      <div class="tool-result" id="tr-result" aria-live="polite"></div>
+    </div>
+
+    <div class="tool-panel" id="tool-expenses">
+      <h3>Výdajový paušál</h3>
+      <p>Spočítejte výdaje a zisk podle procentního paušálu.</p>
+      <label for="ex-inc">Roční příjmy (Kč)</label>
+      <input id="ex-inc" type="number" placeholder="850000">
+      <label for="ex-pct">Výdajový paušál</label>
+      <select id="ex-pct">
+        <option value="60">60 %</option>
+        <option value="80">80 %</option>
+        <option value="40">40 %</option>
+        <option value="30">30 %</option>
+      </select>
+      <button class="tool-action" id="ex-calc">Spočítat</button>
+      <div class="tool-result" id="ex-result" aria-live="polite"></div>
+    </div>
+
+    <div class="tool-panel" id="tool-compare">
+      <h3>Porovnání režimů</h3>
+      <p>Nejprve proveďte výpočet v hlavní kalkulačce.</p>
+      <div class="tool-result" id="compare-result">
+        Zatím nejsou k dispozici výsledky.
+      </div>
+      <button class="tool-action" onclick="document.getElementById('f').scrollIntoView({behavior:'smooth'})">Přejít na výpočet →</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.tools-section {
+  padding:55px 20px;
+  background:var(--bg);
+}
+.tools-inner {
+  max-width:1000px;
+  margin:auto;
+  text-align:center;
+}
+.tools-tag {
+  color:var(--green);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:3px;
+}
+.tools-inner h2 {
+  font-size:clamp(26px,5vw,36px);
+  margin:12px 0;
+}
+.tools-intro {
+  color:var(--muted);
+  margin-bottom:30px;
+}
+.tools-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+.tool-card {
+  background:var(--card);
+  color:var(--text);
+  border:1.5px solid var(--line);
+  border-radius:18px;
+  padding:22px 15px;
+  text-align:left;
+  cursor:pointer;
+  font:inherit;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  transition:transform .2s,border-color .2s;
+}
+.tool-card:hover {
+  transform:translateY(-4px);
+  border-color:var(--green);
+}
+.tool-icon {font-size:30px;}
+.tool-card strong {font-size:16px;}
+.tool-card small {color:var(--muted);font-size:13px;}
+.tool-link {color:var(--green);font-weight:800;font-size:13px;margin-top:5px;}
+.tool-panel {
+  display:none;
+  margin-top:22px;
+  padding:25px;
+  border-radius:20px;
+  background:var(--panel);
+  text-align:left;
+}
+.tool-panel.active {display:block;}
+.tool-panel h3 {margin-top:0;font-size:22px;}
+.tool-panel p {color:var(--muted);}
+.tool-panel label {margin-top:14px;}
+.tool-panel input,.tool-panel select {
+  display:block;
+  width:100%;
+  padding:13px;
+  margin:7px 0;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--text);
+  font:inherit;
+}
+.tool-action {
+  width:100%;
+  padding:14px;
+  margin-top:16px;
+  border:0;
+  border-radius:11px;
+  background:var(--green);
+  color:var(--on-green);
+  font:800 15px var(--font);
+  cursor:pointer;
+}
+.tool-result {
+  background:var(--card);
+  border-radius:13px;
+  padding:17px;
+  margin-top:16px;
+  line-height:1.8;
+}
+@media(max-width:420px) {
+  .tools-grid {gap:10px;}
+  .tool-card {padding:17px 12px;}
+  .tool-card strong {font-size:14px;}
+}
+</style>
+
+<script>
+(function(){
+  var cards=document.querySelectorAll('.tool-card');
+  cards.forEach(function(card){
+    card.addEventListener('click',function(){
+      document.querySelectorAll('.tool-panel').forEach(function(p){
+        p.classList.remove('active');
+      });
+      var panel=document.getElementById('tool-'+card.dataset.tool);
+      if(panel){
+        panel.classList.add('active');
+        panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+      }
+    });
+  });
+
+  function fmt(n){
+    return Math.round(n).toLocaleString('cs-CZ')+' Kč';
+  }
+
+  document.getElementById('tr-calc').addEventListener('click',function(){
+    var inc=Number(document.getElementById('tr-inc').value);
+    var pct=Number(document.getElementById('tr-pct').value);
+    var out=document.getElementById('tr-result');
+
+    if(!inc || inc<=0){
+      out.textContent='Zadejte platné roční příjmy.';
+      return;
+    }
+
+    var z=inc*(1-pct/100);
+    var tax=Math.max(0,z*.15-30840);
+    var soc=Math.max(z*.292*.55,12*5281);
+    var zdr=Math.max(z*.135*.5,12*3488);
+
+    out.innerHTML='<strong>Orientační roční výsledek</strong><br>'+
+      'Daň: '+fmt(tax)+'<br>'+
+      'Sociální pojištění: '+fmt(soc)+'<br>'+
+      'Zdravotní pojištění: '+fmt(zdr)+'<br>'+
+      '<strong>Celkem: '+fmt(tax+soc+zdr)+'</strong>';
+  });
+
+  document.getElementById('ex-calc').addEventListener('click',function(){
+    var inc=Number(document.getElementById('ex-inc').value);
+    var pct=Number(document.getElementById('ex-pct').value);
+    var out=document.getElementById('ex-result');
+
+    if(!inc || inc<=0){
+      out.textContent='Zadejte platné roční příjmy.';
+      return;
+    }
+
+    var expenses=inc*pct/100;
+    var profit=inc-expenses;
+
+    out.innerHTML='<strong>Výsledek výpočtu</strong><br>'+
+      'Roční příjmy: '+fmt(inc)+'<br>'+
+      'Výdaje ('+pct+' %): '+fmt(expenses)+'<br>'+
+      '<strong>Zisk: '+fmt(profit)+'</strong>';
+  });
+
+  document.querySelector('[data-tool="compare"]').addEventListener('click',function(){
+    var a=document.getElementById('n1').textContent;
+    var b=document.getElementById('n2').textContent;
+    var d=document.getElementById('diff').textContent;
+    var out=document.getElementById('compare-result');
+
+    if(a==='–' || b==='–'){
+      out.textContent='Nejprve proveďte výpočet v hlavní kalkulačce.';
+    }else{
+      out.innerHTML='<strong>Paušální daň:</strong> '+a+' Kč / měsíc<br>'+
+        '<strong>Běžný režim:</strong> '+b+' Kč / měsíc<br>'+
+        '<strong>'+d+'</strong>';
+    }
+  });
+})();
+</script>
 </body>
 </html>
