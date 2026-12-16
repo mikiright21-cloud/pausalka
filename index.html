@@ -190,5 +190,76 @@ footer{border-top:1px solid var(--line);padding:1.6rem 0;color:var(--muted);font
     </div>
   </div>
   </section>
+  
+<section id="savings" style="padding:45px 20px 60px;">
+  <div style="max-width:850px;margin:auto;background:var(--panel);border-radius:24px;padding:32px 22px;text-align:center;">
+    <span style="display:inline-block;background:var(--pill);color:var(--green-d);padding:6px 14px;border-radius:30px;font-size:12px;font-weight:800;letter-spacing:1px;">
+      PAUŠÁLKA 2027
+    </span>
+
+    <h2 style="font-size:clamp(25px,5vw,36px);margin:18px 0 8px;">
+      Kolik můžete ušetřit?
+    </h2>
+
+    <p style="color:var(--muted);margin:0 auto 25px;">
+      Porovnejte své roční odvody a zjistěte, která varianta je výhodnější.
+    </p>
+
+    <div style="background:var(--card);border-radius:18px;padding:25px 15px;">
+      <div style="font-size:13px;color:var(--muted);font-weight:700;">
+        ROZDÍL ZA ROK
+      </div>
+
+      <div id="saving-number" style="font-size:clamp(25px,6vw,42px);font-weight:900;color:var(--green);margin:12px 0;">
+        Zatím bez výpočtu
+      </div>
+
+      <div id="saving-status" style="color:var(--muted);font-weight:700;">
+        Zadejte své příjmy do kalkulačky.
+      </div>
+    </div>
+
+    <p style="font-size:12px;color:var(--muted);margin:18px 0 0;">
+      Výsledek vychází z vašeho zadaného příjmu a zvoleného výdajového paušálu.
+    </p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var diff = document.getElementById('diff');
+  var number = document.getElementById('saving-number');
+  var status = document.getElementById('saving-status');
+
+  if(!diff || !number || !status) return;
+
+  function updateSaving(){
+    if(diff.textContent.indexOf('–') !== -1) return;
+
+    number.textContent = diff.textContent;
+
+    if(document.getElementById('o1').classList.contains('win')){
+      status.textContent = 'Paušální daň vychází výhodněji.';
+    } else if(document.getElementById('o2').classList.contains('win')){
+      status.textContent = 'Běžný režim vychází výhodněji.';
+    } else {
+      status.textContent = 'Rozdíl mezi variantami je zanedbatelný.';
+    }
+
+    number.style.opacity = '0';
+    requestAnimationFrame(function(){
+      number.style.transition = 'opacity .5s ease';
+      number.style.opacity = '1';
+    });
+  }
+
+  new MutationObserver(updateSaving).observe(diff,{
+    childList:true,
+    characterData:true,
+    subtree:true
+  });
+})();
+</script>
+
 </body>
 </html>
